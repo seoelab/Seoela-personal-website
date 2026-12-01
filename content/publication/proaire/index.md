@@ -35,6 +35,7 @@ presentations:
   - venue: IUB Microeconomics Seminar
     year: 2025, 2026
 url_pdf: https://drive.google.com/file/d/1UnbYGiueFsIQ1bRk3kIVLbcW7b8K1XZf/view?usp=drive_link
+url_slides: https://drive.google.com/file/d/1GZyEmIZc1YabD1Cu-7Epcjuk55vmKsEe/view?usp=sharing
 research_category: working-paper
 title: "Environmental Regulation, Firms, and Trade: Evidence from Mexico’s
   Air-Quality Programs"
