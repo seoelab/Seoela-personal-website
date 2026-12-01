@@ -69,6 +69,7 @@
         <p class="jm-lede">Local environmental regulation can have effects far beyond the places it targets. I study how Mexico’s ProAire programs reshape firm activity, trade, and welfare, combining linked firm-level data with a quantitative spatial model of trade, pollution transport, and worker sorting.</p>    {{ partial "jm/awards.html" $paper.Params.awards }}     {{ partial "jm/presentations.html" $paper.Params.presentations }}
         <div class="jm-actions">
           {{ with $paper.Params.url_pdf }}<a class="jm-btn jm-btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer"><svg class="jm-ic"><use href="#jm-i-download"/></svg>Read full paper</a>{{ end }}
+          {{ with $paper.Params.url_slides }}<a class="jm-btn" href="{{ . }}" target="_blank" rel="noopener noreferrer"><svg class="jm-ic"><use href="#jm-i-download"/></svg>Slides</a>{{ end }}
           {{ if $paper.Params.abstract }}<button class="jm-toggle" type="button" data-jm-toggle aria-expanded="false" aria-controls="jm-jmp-abs">Abstract<svg class="jm-ic"><use href="#jm-i-chevron"/></svg></button>{{ end }}
         </div>
         {{ with $paper.Params.abstract }}<div class="jm-collapse" id="jm-jmp-abs"><div><p class="jm-abstract">{{ partial "jm/clean.html" . }}</p></div></div>{{ end }}
