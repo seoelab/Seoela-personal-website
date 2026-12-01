@@ -7,7 +7,7 @@
 {{- end }}
 
 {{- range (where site.RegularPages "Params.research_category" "working-paper").ByWeight }}
-  {{- $links := slice -}}{{- with .Params.url_pdf }}{{ $links = $links | append (dict "label" "Read full paper" "url" .) }}{{ end -}}{{- with .Params.url_slides }}{{ $links = $links | append (dict "label" "Slides" "url" . "icon" "download") }}{{ end -}}
+  {{- $links := slice -}}{{- with .Params.url_pdf }}{{ $links = $links | append (dict "label" "Read full paper" "url" .  "icon" "download") }}{{ end -}}{{- with .Params.url_slides }}{{ $links = $links | append (dict "label" "Slides" "url" . "icon" "download") }}{{ end -}}
   {{- $items = $items | append (dict "uid" .File.ContentBaseName "type" "wp" "title" (partial "jm/clean.html" .Title) "meta" "" "status" (.Date.Format "2006") "abstract" (partial "jm/clean.html" (.Params.abstract | default "")) "links" $links "awards" .Params.awards "presentations" .Params.presentations "featured" true "home" false) -}}
 {{- end }}
 
