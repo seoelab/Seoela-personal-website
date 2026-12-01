@@ -14,7 +14,7 @@
   {{ partial "jm/presentations.html" .presentations }}
   {{- if or .links .abstract }}
   <div class="jm-entry-actions">
-    {{- range $i, $l := .links }}<a class="jm-btn jm-btn-sm{{ if and (eq $i 0) $.featured }} jm-btn-primary{{ end }}" href="{{ $l.url }}" target="_blank" rel="noopener noreferrer">{{ $l.label }}</a>{{ end }}
+    {{- range $i, $l := .links }}<a class="jm-btn jm-btn-sm{{ if and (eq $i 0) $.featured }} jm-btn-primary{{ end }}" href="{{ $l.url }}" target="_blank" rel="noopener noreferrer">{{ with $l.icon }}<svg class="jm-ic"><use href="#jm-i-{{ . }}"/></svg>{{ end }}{{ $l.label }}</a>{{ end }}
     {{- if .abstract }}<button class="jm-toggle" type="button" data-jm-toggle aria-expanded="false" aria-controls="jm-abs-{{ .uid }}">Abstract<svg class="jm-ic"><use href="#jm-i-chevron"/></svg></button>{{ end }}
   </div>
   {{- end }}
