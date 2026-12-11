@@ -7,6 +7,7 @@ cities:
   - name: Bloomington, IN
     lon: -86.53
     lat: 39.17
+    ride: true
   - name: Boise, ID
     lon: -116.2
     lat: 43.62
@@ -31,7 +32,6 @@ cities:
   - name: Minneapolis, MN
     lon: -93.27
     lat: 44.98
-    ride: true
   - name: Morgantown, WV
     lon: -79.96
     lat: 39.63
@@ -47,3 +47,7 @@ cities:
   - name: Washington, DC
     lon: -77.04
     lat: 38.91
+  - name: Montevideo, Uruguay
+    lon: -34.90328
+    lat: -56.18816
+    
