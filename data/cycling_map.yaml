@@ -33,8 +33,8 @@ cities:
     lon: -93.27
     lat: 44.98
   - name: Montevideo, Uruguay
-    lat: -34.90328
     lon: -56.18816
+    lat: -34.90328
   - name: Morgantown, WV
     lon: -79.96
     lat: 39.63
