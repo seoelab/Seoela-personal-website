@@ -26,7 +26,7 @@ presentations:
   # venue: required. year: optional. scheduled: true for upcoming talks (the year is then not shown).
   - venue: Public Choice Society Conference
     scheduled: true
-  - venue: RIDGE Workshop - Towards Sustainable Growth
+  - venue: RIDGE Workshop - Towards Sustainable Growth (Montevideo, Uruguay)
     scheduled: true
   - venue: BREAD Conference (Mexico City)
     year: 2026
