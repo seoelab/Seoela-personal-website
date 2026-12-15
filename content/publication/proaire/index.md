@@ -26,8 +26,9 @@ presentations:
   # venue: required. year: optional. scheduled: true for upcoming talks (the year is then not shown).
   - venue: Public Choice Society Conference
     scheduled: true
-  - venue: RIDGE Workshop - Towards Sustainable Growth (Montevideo, Uruguay)
+  - venue: "RIDGE Workshop - Towards Sustainable Growth: From Micro to Macro Development  (Montevideo, Uruguay)"
     year: 2026
+    url: /uploads/Conferences/2.RIDGE_TSG_Program-2026.pdf
   - venue: BEPP Student Seminar Series
     year: 2026  
   - venue: "BREAD/ITAM/CAF Conference on Development Economics (Mexico City)"
