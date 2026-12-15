@@ -27,7 +27,7 @@ presentations:
   - venue: Public Choice Society Conference
     scheduled: true
   - venue: RIDGE Workshop - Towards Sustainable Growth (Montevideo, Uruguay)
-    scheduled: true
+    year: 2026
   - venue: BREAD Conference (Mexico City)
     year: 2026
   - venue: Hoosier Economics Conference
