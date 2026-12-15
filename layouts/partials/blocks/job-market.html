@@ -146,15 +146,18 @@
           <div class="jm-nomap" id="jm-nomap"><canvas aria-hidden="true"></canvas></div>
           <script type="application/json" id="jm-cities-data">{{ $cities | jsonify | safeJS }}</script>
           
-         <!-- biking routes -->
-     <div class="jm-ride">
-  <img class="jm-ride-photo" src="/uploads/cycling/montevideo-ride.jpg" alt="Cycling in Montevideo" loading="lazy">
-  <div class="jm-ride-strava">
+          <figure class="jm-strava">
+  <figcaption class="jm-strava-text">
+    <span class="jm-strava-eyebrow">On the bike</span>
+    <h3 class="jm-strava-title">Ride in Montevideo</h3>
+    <p class="jm-strava-caption">Along the Rambla, December 2026</p>
+    <a class="jm-strava-link" href="https://www.strava.com/activities/21322967504" target="_blank" rel="noopener noreferrer">View on Strava <span aria-hidden="true">↗</span></a>
+  </figcaption>
+  <div class="jm-strava-frame">
     <div class="strava-embed-placeholder" data-embed-type="activity" data-embed-id="21322967504" data-style="standard" data-from-embed="false" data-token="Mr78wBD89rylxqnVWtGibDHq3SAdIZKdLGn2uWFLP18"></div>
   </div>
-</div>
-         
-
+</figure>
+<script src="https://strava-embeds.com/embed.js" defer></script>
         </div>
         <div class="jm-hobby jm-reveal" style="--d:120ms">
           <h3>Morabaraba</h3>
