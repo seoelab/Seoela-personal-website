@@ -30,7 +30,7 @@ presentations:
     year: 2026
   - venue: BEPP Student Seminar Series
     year: 2026  
-  - venue: [BREAD/ITAM/CAF Conference on Development Economics (Mexico City)](static/uploads/Conferences/BREAD-ITAM-CAF-2026-Program.pdf)
+  - venue: [BREAD](static/uploads/Conferences/BREAD-ITAM-CAF-2026-Program.pdf)
     year: 2026
   - venue: Hoosier Economics Conference
     year: 2025
