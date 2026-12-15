@@ -2,6 +2,6 @@
        Input: the list itself (.Params.presentations). Each item: venue (required), year (optional), scheduled (true for upcoming). */ -}}
 {{- with . -}}
 <div class="jm-presented"><span class="jm-presented-label">Presentations</span>
-{{- range . }}<span class="jm-pres{{ if .scheduled }} jm-soon{{ end }}">{{ .venue }}{{ if .scheduled }}<em>Scheduled</em>{{ else }}{{ with .year }}<em>{{ . }}</em>{{ end }}{{ end }}</span>{{ end -}}
+{{- range . }}<span class="jm-pres{{ if .scheduled }} jm-soon{{ end }}">{{ if .url }}<a class="jm-pres-link" href="{{ .url | relURL }}" target="_blank" rel="noopener noreferrer">{{ .venue }}</a>{{ else }}{{ .venue }}{{ end }}{{ if .scheduled }}<em>Scheduled</em>{{ else }}{{ with .year }}<em>{{ . }}</em>{{ end }}{{ end }}</span>{{ end -}}
 </div>
 {{- end -}}
