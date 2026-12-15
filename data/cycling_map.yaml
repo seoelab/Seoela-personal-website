@@ -53,7 +53,5 @@ cities:
 ride:
   title: Ride in Montevideo
   caption: Along the Rambla, December 2026
-  gpx: /uploads/Biking/montevideo-ride.gpx
-  video: /uploads/Biking/montevideo-ride.mp4
-  image: /uploads/Biking/montevideo-ride.jpg
-  strava: https://www.strava.com/activities/21322967504    
+  image: /uploads/cycling/montevideo-ride.jpg
+  strava: https://www.strava.com/activities/21322967504  
