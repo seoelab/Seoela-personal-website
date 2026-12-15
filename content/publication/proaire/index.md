@@ -26,7 +26,7 @@ presentations:
   # venue: required. year: optional. scheduled: true for upcoming talks (the year is then not shown).
   - venue: Public Choice Society Conference
     scheduled: true
-  - venue: RIDGE Workshop Towards Sustainable Growth: From micro to macro development
+  - venue: RIDGE Workshop - Towards Sustainable Growth
     scheduled: true
   - venue: BREAD Conference (Mexico City)
     year: 2026
