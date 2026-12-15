@@ -28,6 +28,8 @@ presentations:
     scheduled: true
   - venue: RIDGE Workshop - Towards Sustainable Growth (Montevideo, Uruguay)
     year: 2026
+  - venue: BEPP Student Seminar Series
+    year: 2026  
   - venue: BREAD Conference (Mexico City)
     year: 2026
   - venue: Hoosier Economics Conference
