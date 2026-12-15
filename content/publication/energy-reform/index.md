@@ -15,7 +15,7 @@ presentations:
   # Shown on the home page and the Research page. Remove this block (or leave it empty) to hide it.
   # venue: required. year: optional. scheduled: true for upcoming talks (the year is then not shown).
   - venue:  Tobias Center Research Symposium
-    scheduled: true
+     year: 2026
 image:
   filename: featured
   focal_point: Smart
