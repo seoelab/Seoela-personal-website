@@ -16,6 +16,7 @@ presentations:
   # venue: required. year: optional. scheduled: true for upcoming talks (the year is then not shown).
   - venue:  Tobias Center Research Symposium
     year: 2026
+    url: /uploads/Conferences/3.Tobias_Center_Symposium_Schedule_2026.pdf
 image:
   filename: featured
   focal_point: Smart
