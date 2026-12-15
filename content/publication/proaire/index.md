@@ -26,16 +26,15 @@ presentations:
   # venue: required. year: optional. scheduled: true for upcoming talks (the year is then not shown).
   - venue: Public Choice Society Conference
     scheduled: true
-  - venue: RIDGE Workshop (Towards Sustainable Growth: From micro to macro development)  Montevideo, Uruguay
-    year: 2026
-  - venue: BREAD Conference  Mexico City, Mexico
+  - venue: RIDGE Forum
+    scheduled: true
+  - venue: BREAD Conference
     year: 2026
   - venue: Hoosier Economics Conference
     year: 2025
   - venue: IUB Microeconomics Seminar
     year: 2025, 2026
 url_pdf: https://drive.google.com/file/d/1UnbYGiueFsIQ1bRk3kIVLbcW7b8K1XZf/view?usp=drive_link
-url_slides: https://drive.google.com/file/d/1GZyEmIZc1YabD1Cu-7Epcjuk55vmKsEe/view?usp=sharing
 research_category: working-paper
 title: "Environmental Regulation, Firms, and Trade: Evidence from Mexico’s
   Air-Quality Programs"
