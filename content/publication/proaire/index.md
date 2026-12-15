@@ -30,7 +30,7 @@ presentations:
     year: 2026
   - venue: BEPP Student Seminar Series
     year: 2026  
-  - venue: [BREAD](BREAD-ITAM-CAF-2026-Program.pdf)
+  - venue: [BREAD](g.com)
     year: 2026
   - venue: Hoosier Economics Conference
     year: 2025
