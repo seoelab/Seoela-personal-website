@@ -50,5 +50,10 @@ cities:
   - name: Washington, DC
     lon: -77.04
     lat: 38.91
-  
-    
+ride:
+  title: Ride in Montevideo
+  caption: Along the Rambla, December 2026
+  gpx: /uploads/cycling/montevideo-ride.gpx
+  video: /uploads/cycling/montevideo-ride.mp4
+  image: /uploads/cycling/montevideo-ride.jpg
+  strava: https://www.strava.com/activities/21322967504    
