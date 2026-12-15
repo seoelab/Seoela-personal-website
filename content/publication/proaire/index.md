@@ -28,7 +28,7 @@ presentations:
     scheduled: true
   - venue: RIDGE Workshop
     scheduled: true
-  - venue: BREAD Conference
+  - venue: BREAD Conference (Mexico City)
     year: 2026
   - venue: Hoosier Economics Conference
     year: 2025
