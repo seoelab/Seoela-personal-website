@@ -26,9 +26,9 @@ presentations:
   # venue: required. year: optional. scheduled: true for upcoming talks (the year is then not shown).
   - venue: Public Choice Society Conference
     scheduled: true
-  - venue: RIDGE Workshop (Towards Sustainable Growth: From micro to macro development) -- Montevideo, Uruguay
+  - venue: RIDGE Workshop (Towards Sustainable Growth: From micro to macro development) - Montevideo, Uruguay
     year: 2026
-  - venue: BREAD Conference -- Mexico City, Mexico
+  - venue: BREAD Conference - Mexico City, Mexico
     year: 2026
   - venue: Hoosier Economics Conference
     year: 2025
