@@ -539,3 +539,24 @@ a.jm-crumb { text-decoration: none; }
 .jm a.jm-pres-link:hover { text-decoration-thickness: 2px; }
 
 
+// ----- Strava ride card -----
+.jm-strava { position: relative; display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 554px); gap: 28px; align-items: start; margin: 26px 0 0; padding: 26px; overflow: hidden;
+  background: var(--jm-card, #fff); border: 1px solid var(--jm-line, #e4e0d6); border-radius: 16px; box-shadow: 0 12px 32px rgba(23, 26, 33, .06); }
+// thin accent rule along the top edge, like the job market paper card
+.jm-strava::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--jm-accent, #8a1c2b); opacity: .85; }
+.jm-strava-text { display: flex; flex-direction: column; gap: 6px; align-self: center; padding: 8px 0; }
+.jm-strava-eyebrow { font: 600 11px/1.2 var(--jm-sans, Inter, system-ui, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--jm-accent, #8a1c2b); }
+.jm .jm-strava-title, .jm-strava-title { margin: 2px 0 0; font: 600 24px/1.2 var(--jm-serif, "Source Serif 4", Georgia, serif); color: var(--jm-ink, #171a21); }
+.jm-strava-caption { margin: 0; font: 400 15px/1.55 var(--jm-sans, Inter, system-ui, sans-serif); color: var(--jm-ink-2, #4a4f5a); }
+.jm .jm-strava-link, .jm-strava-link { align-self: flex-start; margin-top: 12px; padding: 7px 13px; font: 500 13.5px/1 var(--jm-sans, Inter, system-ui, sans-serif); color: var(--jm-ink, #171a21); text-decoration: none;
+  background: transparent; border: 1px solid var(--jm-line, #e4e0d6); border-radius: 8px; transition: border-color .15s, background-color .15s; }
+.jm .jm-strava-link:hover, .jm-strava-link:hover { border-color: var(--jm-accent, #8a1c2b); background: var(--jm-paper-2, #f3f0e9); }
+.jm-strava-frame { min-width: 0; min-height: 200px; overflow: hidden; border-radius: 12px; border: 1px solid var(--jm-line, #e4e0d6); background: #fff; }
+.jm-strava-frame iframe { display: block; width: 100% !important; max-width: 100%; border: 0; }
+.jm-strava-frame iframe ~ iframe { display: none !important; }
+body.dark .jm-strava { box-shadow: none; }
+@media (max-width: 900px) {
+  .jm-strava { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
+  .jm-strava-text { align-self: start; padding: 0; }
+}
+
