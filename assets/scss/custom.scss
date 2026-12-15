@@ -534,3 +534,6 @@ body.dark .jm-badge.jm-grant { color: #c1abe8; background: rgba(193, 171, 232, .
 
 .jm-hero .jm-facts { margin-top: 64px; }
 a.jm-crumb { text-decoration: none; }
+
+.jm a.jm-pres-link { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.jm a.jm-pres-link:hover { text-decoration-thickness: 2px; }
