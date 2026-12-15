@@ -147,88 +147,11 @@
           <script type="application/json" id="jm-cities-data">{{ $cities | jsonify | safeJS }}</script>
           
          <!-- biking routes -->
-        {{- $ride := site.Data.cycling_map.ride -}}
-{{- with $ride }}
-<figure class="jm-ride{{ if $ride.gpx }} jm-ride--map{{ end }}">
-  <div class="jm-ride-media">
-    {{- with $ride.gpx }}
-    <div class="jm-ride-map" data-gpx="{{ . | relURL }}">
-      <svg class="jm-ride-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Route map of {{ $ride.title | default "the ride" }}">
-        <polyline class="jm-ride-glow" points=""/><polyline class="jm-ride-line" points=""/>
-        <circle class="jm-ride-start" r="5" cx="-20" cy="-20"/><circle class="jm-ride-end" r="5" cx="-20" cy="-20"/>
-      </svg>
-      <dl class="jm-ride-stats" hidden>
-        <div><dt>Distance</dt><dd data-k="dist">–</dd></div>
-        <div><dt>Elevation</dt><dd data-k="elev">–</dd></div>
-        <div><dt>Time</dt><dd data-k="time">–</dd></div>
-      </dl>
-    </div>
-    {{- end }}
-    {{- with $ride.video }}
-    <video class="jm-ride-tile" controls playsinline preload="metadata"{{ with $ride.image }} poster="{{ . | relURL }}"{{ end }} aria-label="{{ $ride.title | default "Cycling video" }}">
-      <source src="{{ . | relURL }}" type="video/mp4">
-    </video>
-    {{- end }}
-    {{- with $ride.image }}
-    <img class="jm-ride-tile" src="{{ . | relURL }}" alt="{{ $ride.title | default "Cycling photo" }}" loading="lazy">
-    {{- end }}
-  </div>
-  <figcaption class="jm-ride-cap">
-    <span>{{ with $ride.title }}<strong>{{ . }}</strong>{{ end }}{{ with $ride.caption }} · {{ . }}{{ end }}</span>
-    {{- with $ride.strava }}
-    <a class="jm-btn jm-btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">View ride on Strava ↗</a>
-    {{- end }}
-  </figcaption>
+       {{- with site.Data.cycling_map.ride }}
+<figure class="jm-ride">
+  {{- with .image }}<img src="{{ . | relURL }}" alt="Cycling photo" loading="lazy">{{ end }}
+  {{- with .strava }}<figcaption><a class="jm-btn jm-btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">View ride on Strava ↗</a></figcaption>{{ end }}
 </figure>
-{{- if $ride.gpx }}
-<script>
-(function () {
-  var box = document.querySelector(".jm-ride-map"); if (!box) return;
-  var svg = box.querySelector("svg"), W = 400, H = 300, P = 22;
-  fetch(box.getAttribute("data-gpx")).then(function (r) { return r.text(); }).then(function (txt) {
-    var doc = new DOMParser().parseFromString(txt, "application/xml");
-    var nodes = doc.getElementsByTagName("trkpt"); if (!nodes.length) nodes = doc.getElementsByTagName("rtept");
-    var pts = [], i;
-    for (i = 0; i < nodes.length; i++) {
-      var n = nodes[i], e = n.getElementsByTagName("ele")[0], t = n.getElementsByTagName("time")[0];
-      pts.push({ lat: +n.getAttribute("lat"), lon: +n.getAttribute("lon"), ele: e ? +e.textContent : null, t: t ? Date.parse(t.textContent) : null });
-    }
-    if (pts.length < 2) return;
-    // Fit the track into the box, keeping its true shape (longitude scaled by cos(latitude)).
-    var la0 = 1e9, la1 = -1e9, lo0 = 1e9, lo1 = -1e9;
-    pts.forEach(function (p) { la0 = Math.min(la0, p.lat); la1 = Math.max(la1, p.lat); lo0 = Math.min(lo0, p.lon); lo1 = Math.max(lo1, p.lon); });
-    var k = Math.cos((la0 + la1) / 2 * Math.PI / 180), sx = (lo1 - lo0) * k || 1e-6, sy = (la1 - la0) || 1e-6;
-    var s = Math.min((W - 2 * P) / sx, (H - 2 * P) / sy), ox = (W - sx * s) / 2, oy = (H - sy * s) / 2;
-    var xy = pts.map(function (p) { return [ox + (p.lon - lo0) * k * s, oy + (la1 - p.lat) * s]; });
-    var str = xy.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
-    svg.querySelectorAll("polyline").forEach(function (l) { l.setAttribute("points", str); });
-    var a = svg.querySelector(".jm-ride-start"), b = svg.querySelector(".jm-ride-end");
-    a.setAttribute("cx", xy[0][0]); a.setAttribute("cy", xy[0][1]); b.setAttribute("cx", xy[xy.length - 1][0]); b.setAttribute("cy", xy[xy.length - 1][1]);
-    // Stats: distance (haversine), elevation gain, elapsed time.
-    var d = 0, up = 0, R = 6371;
-    for (i = 1; i < pts.length; i++) {
-      var p = pts[i - 1], q = pts[i], dLa = (q.lat - p.lat) * Math.PI / 180, dLo = (q.lon - p.lon) * Math.PI / 180;
-      var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(p.lat * Math.PI / 180) * Math.cos(q.lat * Math.PI / 180) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
-      d += 2 * R * Math.asin(Math.sqrt(h));
-      if (p.ele != null && q.ele != null && q.ele > p.ele) up += q.ele - p.ele;
-    }
-    var st = box.querySelector(".jm-ride-stats"), set = function (key, v) { st.querySelector('[data-k="' + key + '"]').textContent = v; };
-    set("dist", d.toFixed(1) + " km");
-    set("elev", pts[0].ele != null ? Math.round(up) + " m" : "–");
-    var t0 = pts[0].t, t1 = pts[pts.length - 1].t;
-    if (t0 && t1 && t1 > t0) { var m = Math.round((t1 - t0) / 60000); set("time", (m >= 60 ? Math.floor(m / 60) + " h " : "") + (m % 60) + " min"); } else { set("time", "–"); }
-    st.hidden = false;
-    // Draw-in animation when the map scrolls into view (skipped for reduced motion).
-    var line = svg.querySelector(".jm-ride-line"), len = line.getTotalLength ? line.getTotalLength() : 0;
-    if (len && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-      line.style.strokeDasharray = len; line.style.strokeDashoffset = len;
-      new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { box.classList.add("jm-drawn"); io.disconnect(); } }, { threshold: 0.4 }).observe(box);
-    } else { box.classList.add("jm-drawn"); }
-    box.classList.add("jm-ready");
-  }).catch(function () { box.classList.add("jm-ride-map--error"); });
-})();
-</script>
-{{- end }}
 {{- end }}
          
 
