@@ -25,7 +25,7 @@ summary: Course description, syllabus excerpt, and Spring 2026 schedule.
 
 ## Spring 2026 schedule
 
-The schedule below reproduces the Spring 2026 syllabus schedule. Readings identified as “posted on Canvas” are available to enrolled students through Canvas.
+The following is an overview of the Spring 2026 schedule of class. Readings that are marked as "posted on Canvas" are posted on Canvas for those who are registered in the class.
 
 {{< course-schedule >}}
 
